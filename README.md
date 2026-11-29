@@ -11,6 +11,7 @@ Each part of the course has its own directory:
   - Online phonebook: **(link added after deployment)**
 - [part4](part4): Testing Express servers, user administration ([bloglist](part4/bloglist))
 - [part5](part5): Testing React apps ([bloglist-frontend](part5/bloglist-frontend), [bloglist-e2e](part5/bloglist-e2e))
+- [part6](part6): State management with Zustand, TanStack Query and Context ([unicafe](part6/unicafe), [anecdotes](part6/anecdotes), [query-anecdotes](part6/query-anecdotes)). This folder follows the course's [fs-statemanagement](https://github.com/fullstack-hy2020/fs-statemanagement) template, and each app has a `-tests` folder with the course's Playwright tests.
 
 To run one of the React apps:
 

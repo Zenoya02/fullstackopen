@@ -8,6 +8,7 @@
 - [ ] Part 3: Programming a server with NodeJS and Express. Code for 3.1–3.22 is done and tested locally; deployment (3.10, 3.11 online, 3.21) needs MongoDB Atlas and Render accounts
 - [x] Part 4: Testing Express servers, user administration (exercises 4.1–4.23), tested locally; `.env` needs your Atlas URIs to run against Atlas
 - [x] Part 5: Testing React apps (exercises 5.1–5.23), tested locally
+- [x] Part 6: State management with Zustand, TanStack Query and Context (exercises 1–27 of the separate mooc.fi course), tested locally; needs its own submission repository (see Unresolved issues)
 
 ## Exercises
 
@@ -159,12 +160,49 @@ The frontend in `part5/bloglist-frontend` starts from the course's bloglist-fron
 | 5.22 E2E: only the creator sees remove | Done | same |
 | 5.23 E2E: blogs ordered by likes | Done | same |
 
+### Part 6
+
+Part 6 moved to a separate mooc.fi course, "Full Stack Open: State management" (courses.mooc.fi/org/uh-cs/courses/full-stack-open-state-management). It now uses Zustand instead of Redux, and its exercises are numbered 0–28. `part6` is a copy of the course's template repo (fullstack-hy2020/fs-statemanagement). Its directory structure must stay exactly as it is, because the course grades it from a separate GitHub repository whose root is this folder, using the GitHub Actions workflows in `part6/.github`. For that reason `part6` has no README of its own.
+
+Two fixes were needed in the template: `anecdotes/package.json` was missing a comma (npm couldn't read it), and `anecdotes-tests/db-test.json` was missing (the test json-server couldn't start). I added the file with the same anecdotes the tests use. The ESLint config of `query-anecdotes` also got Node globals for the provided `server.js`.
+
+| Exercise | Status | Where |
+| --- | --- | --- |
+| 0 Warm up (quiz on mooc.fi) | **You answer it on mooc.fi** | – |
+| 1 Unicafe revisited (Zustand) | Done | `part6/unicafe/src/store.js`, `components/` |
+| 2 Running tests (unicafe workflow on `main`) | Done; tests pass locally, the workflow runs once the submission repo is pushed | `.github/workflows/unicafe-tests.yml` |
+| 3 Anecdotes, step 1 (voting in the Zustand store) | Done | `part6/anecdotes/src/store.js` |
+| 4 Anecdotes, step 2 (new anecdotes, uncontrolled form) | Done | `AnecdoteForm.jsx` |
+| 5 Anecdotes, step 3 (AnecdoteForm and AnecdoteList) | Done | `App.jsx`, `components/` |
+| 6 Anecdotes, step 4 (sorted by votes with toSorted) | Done (sorting now happens in `useAnecdotes`) | `store.js` |
+| 7 Anecdotes, step 5 (Filter) | Done | `Filter.jsx`, `store.js` |
+| 8 Anecdotes, step 6 (fetch from JSON Server with the Fetch API) | Done | `services/anecdotes.js` |
+| 9 Anecdotes, step 7 (create on the backend) | Done | same |
+| 10 Anecdotes, step 8 (votes saved on the backend) | Done | same |
+| 11 Anecdotes, step 9 (notification store, five seconds) | Done | `notificationStore.js`, `Notification.jsx` |
+| 12 Anecdotes, step 10 (delete anecdotes with zero votes) | Done | `AnecdoteList.jsx`, `store.js` |
+| 13 Anecdotes checkup (Playwright tests, workflow on `main`) | Done; 14/14 locally | `.github/workflows/anecdotes-tests.yml` |
+| 14 Anecdotes, step 11 (test: state from the backend) | Done | `part6/anecdotes/src/store.test.js` |
+| 15 Anecdotes, step 12 (test: list gets anecdotes sorted) | Done | same |
+| 16 Anecdotes, step 13 (test: list gets filtered anecdotes) | Done | same |
+| 17 Anecdotes, step 14 (test: voting adds a vote) | Done | same |
+| 18 Anecdotes, final check (`verify:tests-are-real`, workflow on `main`) | Done; passes locally | `.github/workflows/anecdotes-test-tests.yml` |
+| 19 Query anecdotes, step 1 (TanStack Query, error page) | Done | `part6/query-anecdotes/src/hooks/useAnecdotes.js`, `App.jsx` |
+| 20 Query anecdotes, step 2 (create) | Done | same, `requests.js` |
+| 21 Query anecdotes, step 3 (vote) | Done | same |
+| 22 Query anecdotes, step 4 (custom hook) | Done | `hooks/useAnecdotes.js` |
+| 23 Query anecdotes, checkup (workflow 1 on `main`) | Done; 8/8 locally | `.github/workflows/query-anecdotes-tests1.yml` |
+| 24 Query anecdotes, step 5 (notification with Context API) | Done | `NotificationContext.jsx` |
+| 25 Query anecdotes, step 6 (error notification in onError) | Done (shows the server's "too short anecdote…" message) | `hooks/useAnecdotes.js` |
+| 26 Query anecdotes, step 7 (NotificationContext.jsx, useNotify) | Done | `hooks/useNotify.js` |
+| 27 Query anecdotes, final check (workflow 2 on `main`) | Done; 5/5 locally | `.github/workflows/query-anecdotes-tests2.yml` |
+| 28 Your GitHub repository (link on mooc.fi) | **Needs the submission repo, then you enter the link** | – |
+
 ## Remaining
 
 - Part 3: deployment (3.10, 3.11 online, 3.21)
-- Part 6: Testing Express servers, user administration
-- Part 5: Testing React apps
-- Parts 6–13: not started
+- Part 6: separate submission repository, then exercises 0 and 28 on mooc.fi
+- Parts 7–13: not started
 
 ## Tests and checks
 
@@ -199,6 +237,14 @@ The frontend in `part5/bloglist-frontend` starts from the course's bloglist-fron
 | 2026-11-29 | Part 5 Playwright tests (backend in test mode + frontend dev server + in-memory MongoDB), run 3 times | 8/8 pass each time |
 | 2026-11-29 | Part 5 manual check in the browser: log in, reload, like, logout | Still logged in after reload, creator name stays after like, logout removes `loggedBlogappUser`, console clean |
 | 2026-11-29 | Part 4 `npm test` again after adding the testing router | 40/40 pass |
+| 2026-11-29 | Part 6 unicafe: course Playwright tests (`unicafe-tests`), `npm run lint` | 6/6 pass, lint clean |
+| 2026-11-29 | Part 6 anecdotes (Zustand, before the backend) in the browser: vote, create | Voted anecdote moves to the top, new anecdote added with 0 votes, form cleared |
+| 2026-11-29 | Part 6 anecdotes `npm test` (Vitest store tests) and `npm run lint` | 4/4 pass, lint clean |
+| 2026-11-29 | Part 6 `anecdotes-tests`: verify-tests-exist, `verify:tests-are-real` (no-assertion check + mutation check) | All pass; the tests fail when the store can't change state |
+| 2026-11-29 | Part 6 `anecdotes-tests` Playwright, run 2 times | 14/14 pass each time |
+| 2026-11-29 | Part 6 anecdotes in the browser with json-server: create, filter, delete | "you created '…'" notification, filter shows only matches, delete removes the anecdote from db.json |
+| 2026-11-29 | Part 6 `query-anecdotes-tests` Playwright (all, then `test:anecdotes` and `test:notifications` separately), `npm run lint` | 13/13 pass on 2 full runs, 8/8 and 5/5 separately, lint clean |
+| 2026-11-29 | Part 6 query-anecdotes in the browser: server off, then on: vote, too-short anecdote | Only "anecdote service not available due to problems in server" while off; vote notification and "too short anecdote, must have length 5 or more" notification when on |
 
 ## Unresolved issues
 
@@ -208,4 +254,5 @@ The frontend in `part5/bloglist-frontend` starts from the course's bloglist-fron
 - Part 3 deployment needs you to (1) create a free MongoDB Atlas cluster and database user, and (2) sign in to Render with GitHub. The settings are in `part3/README.md`. After deploying, the link goes into both READMEs.
 - Part 4 needs `MONGODB_URI` and a separate `TEST_MONGODB_URI` in `part4/bloglist/.env` to run against Atlas (see `part4/README.md`). Right now the local `.env` points to a temporary in-memory database that only exists while testing.
 - The course's example numbers like `39-44-5323523` are invalid under the 3.20 rules (two dashes), so the database version rejects them. That's expected.
-- Node is v22.15.0. The course recommends v24 or newer, so upgrade before Part 3.
+- Node is v22.15.0. The course recommends v24 or newer, so upgrade before Part 3. (The Part 6 GitHub workflows use Node 24.)
+- Part 6 is graded from its own GitHub repository, whose root must be exactly the contents of `part6` (only `.github`, `.gitignore` and the six app/test folders). The workflows only run there, not in this repo. Creating that repo needs your OK. After that, `git subtree push --prefix part6 <repo-url> main` copies the contents of `part6` to the new repo's root, and all five workflows have to pass there. Then you answer exercise 0 (the warm-up quiz) and exercise 28 (the repo link) on mooc.fi, and lock each chapter there.
