@@ -5,3 +5,12 @@ My exercise solutions for the [Full Stack Open](https://fullstackopen.com/en/) c
 Each part of the course has its own directory:
 
 - [part0](part0): Fundamentals of Web apps
+- [part1](part1): Introduction to React ([courseinfo](part1/courseinfo), [unicafe](part1/unicafe), [anecdotes](part1/anecdotes))
+
+To run one of the React apps:
+
+```
+cd part1/unicafe
+npm install
+npm run dev
+```
