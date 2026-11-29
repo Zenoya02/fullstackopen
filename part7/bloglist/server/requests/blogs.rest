@@ -1,0 +1,29 @@
+GET http://localhost:3003/api/blogs
+
+###
+# copy the token from the login response in login.rest
+POST http://localhost:3003/api/blogs
+Content-Type: application/json
+Authorization: Bearer <token>
+
+{
+  "title": "React patterns",
+  "author": "Michael Chan",
+  "url": "https://reactpatterns.com/",
+  "likes": 7
+}
+
+###
+PUT http://localhost:3003/api/blogs/<id>
+Content-Type: application/json
+
+{
+  "title": "React patterns",
+  "author": "Michael Chan",
+  "url": "https://reactpatterns.com/",
+  "likes": 8
+}
+
+###
+DELETE http://localhost:3003/api/blogs/<id>
+Authorization: Bearer <token>

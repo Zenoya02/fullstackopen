@@ -9,6 +9,7 @@
 - [x] Part 4: Testing Express servers, user administration (exercises 4.1–4.23), tested locally; `.env` needs your Atlas URIs to run against Atlas
 - [x] Part 5: Testing React apps (exercises 5.1–5.31), tested locally
 - [x] Part 6: State management with Zustand, TanStack Query and Context (exercises 1–27 of the separate mooc.fi course), tested locally; needs its own submission repository (see Unresolved issues)
+- [x] Part 7: Extension (exercises 1–22 of the separate mooc.fi course), tested locally; needs its own submission repository (see Unresolved issues)
 
 ## Exercises
 
@@ -206,11 +207,45 @@ Two fixes were needed in the template: `anecdotes/package.json` was missing a co
 | 27 Query anecdotes, final check (workflow 2 on `main`) | Done; 5/5 locally | `.github/workflows/query-anecdotes-tests2.yml` |
 | 28 Your GitHub repository (link on mooc.fi) | **Needs the submission repo, then you enter the link** | – |
 
+### Part 7
+
+Part 7 also moved to a separate mooc.fi course, "Full Stack Open: Extension" (courses.mooc.fi/org/uh-cs/courses/full-stack-open-extension), with 22 exercises plus a warm-up quiz and the repository link. `part7` is a copy of the course's template repo (fullstack-hy2020/fs-extension), and like part 6 it is graded from a separate GitHub repository whose root is this folder. Chapters 3 (Vite internals and esbuild) and 4 (class components, error boundaries, code organization, security, trends) are reading only.
+
+The bloglist exercises say they assume part 5 exercises 5.24–5.28. Those were new to part 5 since I did it, so I did part 5e (5.24–5.31) first; see the Part 5 table. For exercises 12–15 the course lets you choose Zustand or TanStack Query + Context. I used TanStack Query + Context, since Zustand was already used in part 6. The exercise list on mooc.fi skips number 16. The course's tests describe it as a `services/persistentUser.js` module (`getUser`, `saveUser`, `removeUser`) that is the only code touching localStorage, and that is what I built.
+
+| Exercise | Status | Where |
+| --- | --- | --- |
+| 0 Warmup (quiz on mooc.fi) | **You answer it on mooc.fi** | – |
+| 1 useField hook | Done | `part7/routed-anecdotes/src/hooks/index.js`, `CreateNew.jsx` |
+| 2 useField with reset | Done (reset button clears the fields) | same |
+| 3 Fixing the spread issue | Done (`reset` is destructured out before spreading, no React warning) | `CreateNew.jsx` |
+| 4 useAnecdotes, step 1 (fetch) | Done | `hooks/index.js` |
+| 5 useAnecdotes, step 2 (addAnecdote) | Done | same |
+| 6 useAnecdotes, step 3 (deleteAnecdote, no props from App) | Done; also added `remove` to the service | `hooks/index.js`, `AnecdoteList.jsx`, `App.jsx`, `services/anecdotes.js` |
+| 7 Anecdotes checkup (workflow on `main`) | Done; 20/20 locally | `.github/workflows/routed-anecdotes.yaml` |
+| 8 Bloglist, step 1 (frontend and backend in one repository) | Done: `bloglist/client` (from part 5), `bloglist/server` (from part 4), root `package.json` with `dev` (concurrently), `build`, `start`; the server serves `client/dist` in production | `part7/bloglist` |
+| 9 Bloglist, step 2 (error boundary, nav bar outside it) | Done | `components/ErrorBoundary.jsx`, `App.jsx` |
+| 10 Bloglist, step 3 ("Page not found" for unknown routes) | Done | `components/NotFound.jsx`, `path="*"` route |
+| 11 Bloglist, step 4 (Prettier) | Done: `.prettierrc`, `format` scripts, `eslint-config-prettier`, VS Code format on save | `bloglist/.prettierrc`, `bloglist/.vscode` |
+| 12 Bloglist, step 5 (notification with useReducer + context) | Done | `contexts/NotificationContext.jsx`, `hooks/useNotification.js` |
+| 13 Bloglist, step 6 (blogs with TanStack Query: list, create) | Done | `hooks/useBlogs.js` |
+| 14 Bloglist, step 7 (like and delete) | Done | same |
+| 15 Bloglist, step 8 (logged-in user with context) | Done | `contexts/UserContext.jsx`, `hooks/useUser.js` |
+| 16 (persistent user service, only described by the tests) | Done | `services/persistentUser.js` |
+| 17 Bloglist, step 9 (`/users` view) | Done | `pages/UsersPage.jsx` |
+| 18 Bloglist, step 10 (single user view) | Done | `pages/UserPage.jsx` |
+| 19 Bloglist, step 11 (show comments, `POST /api/blogs/:id/comments`) | Done; backend has a `comments` field, the endpoint and 3 new tests | `server/controllers/blogs.js`, `components/Comments.jsx` |
+| 20 Bloglist, step 12 (add comments from the frontend) | Done | `components/Comments.jsx`, `hooks/useBlogs.js` |
+| 21 Bloglist, step 13 (styling of the new features) | Done with MaterialUI (tables, lists, cards, alert) | `pages/`, `components/` |
+| 22 Bloglist checkup (workflow on `main`) | Done; 17/17 locally | `.github/workflows/bloglist.yaml` |
+| Your GitHub repository (link on mooc.fi) | **Needs the submission repo, then you enter the link** | – |
+
 ## Remaining
 
 - Part 3: deployment (3.10, 3.11 online, 3.21)
 - Part 6: separate submission repository, then exercises 0 and 28 on mooc.fi
-- Parts 7–13: not started
+- Part 7: separate submission repository, then the warm-up and repository exercises on mooc.fi
+- Parts 8–13: not started
 
 ## Tests and checks
 
@@ -248,6 +283,12 @@ Two fixes were needed in the template: `anecdotes/package.json` was missing a co
 | 2026-11-29 | Part 5e (5.24–5.31) `npm test`, `npm run lint`, `npm run build` | 5/5 pass, lint clean, build ok |
 | 2026-11-29 | Part 5e Playwright tests, 6 runs | 5/5 on runs 2–6; run 1 had one timeout while Vite was still pre-bundling MaterialUI on its first page load |
 | 2026-11-29 | Part 5e in the browser: blog table, open a blog, reload on `/blogs/:id` | Styled nav bar and table, single blog card with like and delete for its creator, the view still shows after a reload |
+| 2026-11-29 | Part 7 `routed-anecdotes-tests` (Playwright + source checks), `npm run lint` | 20/20 pass on 2 runs, lint clean |
+| 2026-11-29 | Part 7 bloglist server `npm test` (with the new comment tests), `npm run lint` | 43/43 pass, lint clean |
+| 2026-11-29 | Part 7 bloglist client `npm test`, `npm run lint`, `npm run build`, `npm run format:check` | 5/5 pass, lint clean, build ok, Prettier clean |
+| 2026-11-29 | Part 7 `bloglist-tests` (Playwright: error boundary, not found, persistent user, users view, comments), 5 runs | First run 16/17: the users-view row check also matched blog list rows that were still on screen. Changed the blog list from a table to a list, then 17/17 on the next 4 runs (the last with nothing else on the ports) |
+| 2026-11-29 | Part 7 bloglist `npm run build && npm start` (production) | `/`, `/users`, `/blogs/:id` return the app, `/api/blogs` returns JSON, unknown `/api/...` paths return 404 `unknown endpoint` |
+| 2026-11-29 | Part 7 bloglist `npm run dev` in the browser: log in, users table, create a blog, like, comment, user page | Server on 3001 and Vite on 5173 started together; everything worked and the new blog showed on the user page; no console errors after a fresh load |
 | 2026-11-29 | Part 6 unicafe: course Playwright tests (`unicafe-tests`), `npm run lint` | 6/6 pass, lint clean |
 | 2026-11-29 | Part 6 anecdotes (Zustand, before the backend) in the browser: vote, create | Voted anecdote moves to the top, new anecdote added with 0 votes, form cleared |
 | 2026-11-29 | Part 6 anecdotes `npm test` (Vitest store tests) and `npm run lint` | 4/4 pass, lint clean |
@@ -267,3 +308,4 @@ Two fixes were needed in the template: `anecdotes/package.json` was missing a co
 - The course's example numbers like `39-44-5323523` are invalid under the 3.20 rules (two dashes), so the database version rejects them. That's expected.
 - Node is v22.15.0. The course recommends v24 or newer, so upgrade before Part 3. (The Part 6 GitHub workflows use Node 24.)
 - Part 6 is graded from its own GitHub repository, whose root must be exactly the contents of `part6` (only `.github`, `.gitignore` and the six app/test folders). The workflows only run there, not in this repo. Creating that repo needs your OK. After that, `git subtree push --prefix part6 <repo-url> main` copies the contents of `part6` to the new repo's root, and all five workflows have to pass there. Then you answer exercise 0 (the warm-up quiz) and exercise 28 (the repo link) on mooc.fi, and lock each chapter there.
+- Part 7 works the same way as part 6: its own GitHub repository with the contents of `part7` at the root (`.github`, `.gitignore`, `routed-anecdotes`, `routed-anecdotes-tests`, `bloglist`, `bloglist-tests`), all workflows passing there, then the warm-up and repository exercises on mooc.fi. The bloglist workflow starts its own MongoDB, so it needs no Atlas account.
