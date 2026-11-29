@@ -1,5 +1,7 @@
 node_modules
 dist
+# the backend serves the frontend build, so Render needs it in the repo
+!part3/phonebook-backend/dist
 build
 .env
 *.log

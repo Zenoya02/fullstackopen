@@ -7,6 +7,8 @@ Each part of the course has its own directory:
 - [part0](part0): Fundamentals of Web apps
 - [part1](part1): Introduction to React ([courseinfo](part1/courseinfo), [unicafe](part1/unicafe), [anecdotes](part1/anecdotes))
 - [part2](part2): Communicating with server ([courseinfo](part2/courseinfo), [phonebook](part2/phonebook), [countries](part2/countries))
+- [part3](part3): Programming a server with NodeJS and Express ([phonebook-backend](part3/phonebook-backend), [phonebook-frontend](part3/phonebook-frontend))
+  - Online phonebook: **(link added after deployment)**
 
 To run one of the React apps:
 

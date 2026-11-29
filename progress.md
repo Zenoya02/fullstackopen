@@ -5,6 +5,7 @@
 - [x] Part 0: Fundamentals of Web apps (exercises 0.1–0.6)
 - [x] Part 1: Introduction to React (exercises 1.1–1.14)
 - [x] Part 2: Communicating with server (exercises 2.1–2.20; 2.20 still needs a live test with an API key)
+- [ ] Part 3: Programming a server with NodeJS and Express. Code for 3.1–3.22 is done and tested locally; deployment (3.10, 3.11 online, 3.21) needs MongoDB Atlas and Render accounts
 
 ## Exercises
 
@@ -67,9 +68,38 @@ The apps were made with `npm create vite@latest` (React template), and the files
 | 2.19* Countries, step 2 (Show button) | Done | `part2/countries` |
 | 2.20* Countries, step 3 (weather of the capital) | Done in code, only tested with a sample response, needs a real API key | `part2/countries/src/components/Weather.jsx` |
 
+### Part 3
+
+The backend is in `part3/phonebook-backend` and the frontend (copied from part 2 so the part 2 version stays as it was) in `part3/phonebook-frontend`. Only the final MongoDB version of the backend is in the repo, as the course allows. Because the final version uses the database, the hardcoded list from 3.1 and the duplicate-name check from 3.6 are gone (3.14 says duplicates can be ignored, and the frontend updates the number instead).
+
+| Exercise | Status | Where |
+| --- | --- | --- |
+| 3.1 Phonebook backend, step 1 (GET /api/persons, npm start / npm run dev) | Done | `index.js` |
+| 3.2 step 2 (/info page) | Done | `index.js` |
+| 3.3 step 3 (GET one, 404) | Done | `index.js` |
+| 3.4 step 4 (DELETE) | Done | `index.js` |
+| 3.5 step 5 (POST) | Done; ids now come from MongoDB instead of Math.random | `index.js` |
+| 3.6 step 6 (errors for missing name/number) | Done | `index.js` |
+| 3.7 step 7 (morgan tiny) | Done | `index.js` |
+| 3.8* step 8 (morgan shows POST body) | Done | `index.js` |
+| 3.9 Frontend uses the backend | Done | `part3/phonebook-frontend` |
+| 3.10 Deploy backend to the internet | **Waiting for a Render account** | – |
+| 3.11 Full stack (frontend build served by the backend) | Done locally, online part waits for 3.10 | `dist`, `build:ui` script |
+| 3.12 mongo.js command-line database | Done; needs your Atlas cluster address in the url | `mongo.js` |
+| 3.13 Fetch from the database | Done | `models/person.js` |
+| 3.14 Save to the database | Done | `index.js` |
+| 3.15 Delete from the database | Done | `index.js` |
+| 3.16 Error handler middleware | Done | `index.js` |
+| 3.17* Update number with PUT | Done | `index.js` |
+| 3.18* /api/persons/:id and /info use the database | Done | `index.js` |
+| 3.19* Name at least 3 characters, error shown in the frontend | Done | `models/person.js`, frontend `App.jsx` |
+| 3.20* Phone number validation | Done | `models/person.js` |
+| 3.21 Deploy the database version | **Waiting for Atlas + Render** | – |
+| 3.22 ESLint | Done, no warnings | `eslint.config.mjs` |
+
 ## Remaining
 
-- Part 3: Programming a server with NodeJS and Express
+- Part 3: deployment (3.10, 3.11 online, 3.21)
 - Part 4: Testing Express servers, user administration
 - Part 5: Testing React apps
 - Parts 6–13: not started
@@ -92,10 +122,19 @@ The apps were made with `npm create vite@latest` (React template), and the files
 | 2026-11-29 | countries: "s", "swi", "fin", "united" + Show | "Too many matches, specify another filter", single country view (capital, area, languages, flag), list of 5 with Show buttons, Show opens United Kingdom |
 | 2026-11-29 | countries weather without a key | OpenWeatherMap answers 401, the app shows "Could not load weather for …" and doesn't crash |
 | 2026-11-29 | countries weather with a sample OpenWeatherMap response fed in the browser | Shows "Weather in Helsinki", temperature, icon and wind; request uses the capital's coordinates with units=metric |
+| 2026-11-29 | Part 3 tests use a temporary in-memory MongoDB (mongodb-memory-server, outside the repo), because Atlas isn't set up yet | – |
+| 2026-11-29 | Backend API with curl: GET all/one, missing id, malformed id, /info, POST (missing field, short name, bad numbers 1234556, 1-22334455, 10-22-334455, 12-3456, good 09-1234556 and 040-22334455), PUT (ok, invalid number, missing person), DELETE, unknown endpoint | 200/404/400 `malformatted id`/400 with validation messages/204/404 `unknown endpoint` as expected; invalid PUT leaves the old number |
+| 2026-11-29 | morgan output | `POST /api/persons 200 80 - 1.6 ms {"name":…,"number":…}`; body only for POST |
+| 2026-11-29 | Full app at http://localhost:3001 (backend serving `dist`): short name, bad number, add, update, bad update, delete | Server validation errors shown in red, success messages in green, list and database stay in sync |
+| 2026-11-29 | Frontend dev server (`npm run dev`, Vite proxy to 3001) | List loads from the backend, console clean |
+| 2026-11-29 | `mongo.js` with the url pointed at the test database | No args → "give password as argument"; adding prints `added Anna number 040-1234556 to phonebook`; listing prints `phonebook:` and the entries |
+| 2026-11-29 | `npm run lint` in the backend, plus a test snippet with style errors | No problems in the code; the snippet shows quote, semicolon, eqeqeq and trailing-space errors, so the rules are active |
 
 ## Unresolved issues
 
 - Exercises 0.1–0.3 are reading tasks. They count as done, but you need to actually read the MDN pages yourself.
 - Submissions: you mark the exercises done yourself in the submission system (studies.cs.helsinki.fi/stats/courses/fullstackopen). A part can't be changed after it's submitted.
 - 2.20 needs a live test: create a free OpenWeatherMap key and start countries with `VITE_SOME_KEY` set (see `part2/README.md`). New keys can take a while to start working.
+- Part 3 deployment needs you to (1) create a free MongoDB Atlas cluster and database user, and (2) sign in to Render with GitHub. The settings are in `part3/README.md`. After deploying, the link goes into both READMEs.
+- The course's example numbers like `39-44-5323523` are invalid under the 3.20 rules (two dashes), so the database version rejects them. That's expected.
 - Node is v22.15.0. The course recommends v24 or newer, so upgrade before Part 3.
