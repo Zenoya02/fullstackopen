@@ -7,7 +7,7 @@
 - [x] Part 2: Communicating with server (exercises 2.1–2.20; 2.20 still needs a live test with an API key)
 - [ ] Part 3: Programming a server with NodeJS and Express. Code for 3.1–3.22 is done and tested locally; deployment (3.10, 3.11 online, 3.21) needs MongoDB Atlas and Render accounts
 - [x] Part 4: Testing Express servers, user administration (exercises 4.1–4.23), tested locally; `.env` needs your Atlas URIs to run against Atlas
-- [x] Part 5: Testing React apps (exercises 5.1–5.23), tested locally
+- [x] Part 5: Testing React apps (exercises 5.1–5.31), tested locally
 - [x] Part 6: State management with Zustand, TanStack Query and Context (exercises 1–27 of the separate mooc.fi course), tested locally; needs its own submission repository (see Unresolved issues)
 
 ## Exercises
@@ -158,7 +158,15 @@ The frontend in `part5/bloglist-frontend` starts from the course's bloglist-fron
 | 5.20 E2E: blog can be liked | Done | same |
 | 5.21 E2E: creator can delete (dialog accepted) | Done | same |
 | 5.22 E2E: only the creator sees remove | Done | same |
-| 5.23 E2E: blogs ordered by likes | Done | same |
+| 5.23 E2E: blogs ordered by likes | Done (this test was later replaced in 5.28, which says sorting is no longer tested) | same |
+| 5.24 Routed blogs, step 1 (React Router, `/` and `/login`, logout in the nav bar) | Done | `App.jsx`, `Menu.jsx`, `main.jsx` |
+| 5.25 Routed blogs, step 2 (single blog view, only logged-in users can like) | Done | `Blog.jsx`, `useMatch` in `App.jsx` |
+| 5.26 Routed blogs, step 3 (`/create` view, redirect to the list after adding or deleting) | Done | `BlogForm.jsx`, `App.jsx` |
+| 5.27 Routed blogs, step 4 (Vitest tests for the single blog view) | Done | `Blog.test.jsx` |
+| 5.28 Routed blogs, step 5 (Playwright tests: login ok/fail, create, like, delete) | Done | `part5/bloglist-e2e/tests/blog_app.spec.js` |
+| 5.29 Styled blogs, step 1 (forms) | Done with MaterialUI | `LoginForm.jsx`, `BlogForm.jsx` |
+| 5.30 Styled blogs, step 2 (navigation bar, notification) | Done (AppBar, Alert) | `Menu.jsx`, `Notification.jsx` |
+| 5.31 Styled blogs, step 3 (single blog view) | Done (Card) | `Blog.jsx` |
 
 ### Part 6
 
@@ -237,6 +245,9 @@ Two fixes were needed in the template: `anecdotes/package.json` was missing a co
 | 2026-11-29 | Part 5 Playwright tests (backend in test mode + frontend dev server + in-memory MongoDB), run 3 times | 8/8 pass each time |
 | 2026-11-29 | Part 5 manual check in the browser: log in, reload, like, logout | Still logged in after reload, creator name stays after like, logout removes `loggedBlogappUser`, console clean |
 | 2026-11-29 | Part 4 `npm test` again after adding the testing router | 40/40 pass |
+| 2026-11-29 | Part 5e (5.24–5.31) `npm test`, `npm run lint`, `npm run build` | 5/5 pass, lint clean, build ok |
+| 2026-11-29 | Part 5e Playwright tests, 6 runs | 5/5 on runs 2–6; run 1 had one timeout while Vite was still pre-bundling MaterialUI on its first page load |
+| 2026-11-29 | Part 5e in the browser: blog table, open a blog, reload on `/blogs/:id` | Styled nav bar and table, single blog card with like and delete for its creator, the view still shows after a reload |
 | 2026-11-29 | Part 6 unicafe: course Playwright tests (`unicafe-tests`), `npm run lint` | 6/6 pass, lint clean |
 | 2026-11-29 | Part 6 anecdotes (Zustand, before the backend) in the browser: vote, create | Voted anecdote moves to the top, new anecdote added with 0 votes, form cleared |
 | 2026-11-29 | Part 6 anecdotes `npm test` (Vitest store tests) and `npm run lint` | 4/4 pass, lint clean |

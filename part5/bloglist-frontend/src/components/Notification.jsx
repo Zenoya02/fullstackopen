@@ -1,9 +1,15 @@
+import { Alert } from '@mui/material'
+
 const Notification = ({ notification }) => {
   if (notification === null) {
     return null
   }
 
-  return <div className={notification.type}>{notification.message}</div>
+  return (
+    <Alert sx={{ marginTop: 2, marginBottom: 2 }} severity={notification.type}>
+      {notification.message}
+    </Alert>
+  )
 }
 
 export default Notification

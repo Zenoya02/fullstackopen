@@ -16,36 +16,39 @@ describe('<Blog />', () => {
     }
   }
 
-  test('renders title and author but not url or likes by default', () => {
-    const { container } = render(<Blog blog={blog} />)
+  const creator = { username: 'mluukkai', name: 'Matti Luukkainen', token: 'token1' }
+  const otherUser = { username: 'hellas', name: 'Arto Hellas', token: 'token2' }
 
-    const div = container.querySelector('.blog')
-    expect(div).toHaveTextContent('Component testing is done with react-testing-library')
-    expect(div).toHaveTextContent('Testing Author')
+  test('shows the blog and its likes but no buttons when not logged in', () => {
+    render(<Blog blog={blog} user={null} />)
 
-    expect(screen.queryByText('https://testing-library.com/')).toBeNull()
-    expect(screen.queryByText('likes 7')).toBeNull()
-  })
-
-  test('shows url and likes after the view button is clicked', async () => {
-    render(<Blog blog={blog} />)
-
-    const user = userEvent.setup()
-    await user.click(screen.getByText('view'))
-
+    expect(screen.getByText('Component testing is done with react-testing-library', { exact: false })).toBeVisible()
     expect(screen.getByText('https://testing-library.com/')).toBeVisible()
     expect(screen.getByText('likes 7')).toBeVisible()
+    expect(screen.queryByRole('button')).toBeNull()
+  })
+
+  test('shows only the like button to a logged in user who did not add the blog', () => {
+    render(<Blog blog={blog} user={otherUser} />)
+
+    expect(screen.getByRole('button', { name: 'like' })).toBeVisible()
+    expect(screen.queryByRole('button', { name: 'delete' })).toBeNull()
+  })
+
+  test('shows the like and delete buttons to the user who added the blog', () => {
+    render(<Blog blog={blog} user={creator} />)
+
+    expect(screen.getByRole('button', { name: 'like' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'delete' })).toBeVisible()
   })
 
   test('calls the like handler twice when like is clicked twice', async () => {
     const mockHandler = vi.fn()
 
-    render(<Blog blog={blog} handleLike={mockHandler} />)
+    render(<Blog blog={blog} user={otherUser} handleLike={mockHandler} />)
 
     const user = userEvent.setup()
-    await user.click(screen.getByText('view'))
-
-    const likeButton = screen.getByText('like')
+    const likeButton = screen.getByRole('button', { name: 'like' })
     await user.click(likeButton)
     await user.click(likeButton)
 

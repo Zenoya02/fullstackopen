@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { TextField, Button, Stack } from '@mui/material'
 
 const LoginForm = ({ handleLogin }) => {
   const [username, setUsername] = useState('')
@@ -15,27 +16,24 @@ const LoginForm = ({ handleLogin }) => {
     <div>
       <h2>log in to application</h2>
       <form onSubmit={onSubmit}>
-        <div>
-          <label>
-            username
-            <input
-              type="text"
-              value={username}
-              onChange={({ target }) => setUsername(target.value)}
-            />
-          </label>
-        </div>
-        <div>
-          <label>
-            password
-            <input
-              type="password"
-              value={password}
-              onChange={({ target }) => setPassword(target.value)}
-            />
-          </label>
-        </div>
-        <button type="submit">login</button>
+        <Stack spacing={2} sx={{ maxWidth: 300 }}>
+          <TextField
+            label="username"
+            value={username}
+            onChange={({ target }) => setUsername(target.value)}
+          />
+          <TextField
+            label="password"
+            type="password"
+            value={password}
+            onChange={({ target }) => setPassword(target.value)}
+          />
+          <div>
+            <Button type="submit" variant="contained">
+              login
+            </Button>
+          </div>
+        </Stack>
       </form>
     </div>
   )

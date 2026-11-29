@@ -8,10 +8,10 @@ test('<BlogForm /> calls createBlog with the right details', async () => {
 
   render(<BlogForm createBlog={createBlog} />)
 
-  await user.type(screen.getByLabelText('title:'), 'Testing forms')
-  await user.type(screen.getByLabelText('author:'), 'Form Tester')
-  await user.type(screen.getByLabelText('url:'), 'http://forms.example.com')
-  await user.click(screen.getByText('create'))
+  await user.type(screen.getByLabelText('title'), 'Testing forms')
+  await user.type(screen.getByLabelText('author'), 'Form Tester')
+  await user.type(screen.getByLabelText('url'), 'http://forms.example.com')
+  await user.click(screen.getByRole('button', { name: 'create' }))
 
   expect(createBlog.mock.calls).toHaveLength(1)
   expect(createBlog.mock.calls[0][0]).toEqual({

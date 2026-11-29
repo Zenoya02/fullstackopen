@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { TextField, Button, Stack } from '@mui/material'
 
 const BlogForm = ({ createBlog }) => {
   const [title, setTitle] = useState('')
@@ -15,27 +16,18 @@ const BlogForm = ({ createBlog }) => {
 
   return (
     <div>
-      <h2>create new</h2>
+      <h2>create a new blog</h2>
       <form onSubmit={addBlog}>
-        <div>
-          <label>
-            title:
-            <input value={title} onChange={({ target }) => setTitle(target.value)} />
-          </label>
-        </div>
-        <div>
-          <label>
-            author:
-            <input value={author} onChange={({ target }) => setAuthor(target.value)} />
-          </label>
-        </div>
-        <div>
-          <label>
-            url:
-            <input value={url} onChange={({ target }) => setUrl(target.value)} />
-          </label>
-        </div>
-        <button type="submit">create</button>
+        <Stack spacing={2} sx={{ maxWidth: 400 }}>
+          <TextField label="title" value={title} onChange={({ target }) => setTitle(target.value)} />
+          <TextField label="author" value={author} onChange={({ target }) => setAuthor(target.value)} />
+          <TextField label="url" value={url} onChange={({ target }) => setUrl(target.value)} />
+          <div>
+            <Button type="submit" variant="contained">
+              create
+            </Button>
+          </div>
+        </Stack>
       </form>
     </div>
   )
