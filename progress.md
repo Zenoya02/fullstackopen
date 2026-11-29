@@ -6,6 +6,7 @@
 - [x] Part 1: Introduction to React (exercises 1.1–1.14)
 - [x] Part 2: Communicating with server (exercises 2.1–2.20; 2.20 still needs a live test with an API key)
 - [ ] Part 3: Programming a server with NodeJS and Express. Code for 3.1–3.22 is done and tested locally; deployment (3.10, 3.11 online, 3.21) needs MongoDB Atlas and Render accounts
+- [x] Part 4: Testing Express servers, user administration (exercises 4.1–4.23), tested locally; `.env` needs your Atlas URIs to run against Atlas
 
 ## Exercises
 
@@ -97,10 +98,40 @@ The backend is in `part3/phonebook-backend` and the frontend (copied from part 2
 | 3.21 Deploy the database version | **Waiting for Atlas + Render** | – |
 | 3.22 ESLint | Done, no warnings | `eslint.config.mjs` |
 
+### Part 4
+
+The bloglist backend is in `part4/bloglist`, and only its final version (after 4.23) is in the repo. Tests use the Node test runner and supertest. Test files run one after another (`--test-concurrency=1`) because they share the test database.
+
+| Exercise | Status | Where |
+| --- | --- | --- |
+| 4.1 Blog list, step 1 (working npm project) | Done | `part4/bloglist` |
+| 4.2 Blog list, step 2 (split into modules) | Done | `app.js`, `controllers/`, `models/`, `utils/` |
+| 4.3 dummy | Done | `utils/list_helper.js`, `tests/list_helper.test.js` |
+| 4.4 totalLikes | Done | same |
+| 4.5* favoriteBlog | Done | same |
+| 4.6* mostBlogs (without lodash) | Done | same |
+| 4.7* mostLikes | Done | same |
+| 4.8 GET test with supertest, async/await | Done | `tests/blog_api.test.js` |
+| 4.9 id instead of _id | Done | `models/blog.js` toJSON |
+| 4.10 POST creates a blog | Done | `controllers/blogs.js` |
+| 4.11* likes defaults to 0 | Done | `models/blog.js` |
+| 4.12* missing title or url → 400 | Done | `models/blog.js` |
+| 4.13 DELETE | Done | `controllers/blogs.js` |
+| 4.14 PUT (likes) | Done | `controllers/blogs.js` |
+| 4.15 Users with bcrypt, GET /api/users | Done | `controllers/users.js`, `models/user.js` |
+| 4.16* User validation + tests | Done | `controllers/users.js`, `tests/user_api.test.js` |
+| 4.17 Blogs have a creator, populate both ways | Done | `controllers/blogs.js`, `controllers/users.js` |
+| 4.18 Login with JWT | Done | `controllers/login.js` |
+| 4.19 Adding a blog needs a token | Done | `controllers/blogs.js` |
+| 4.20* tokenExtractor middleware | Done | `utils/middleware.js` |
+| 4.21* Only the creator can delete | Done (403 for another user, 401 without a token) | `controllers/blogs.js` |
+| 4.22* userExtractor only on POST and DELETE | Done | `utils/middleware.js`, `controllers/blogs.js` |
+| 4.23* Tests fixed for tokens, 401 without a token | Done | `tests/blog_api.test.js` |
+
 ## Remaining
 
 - Part 3: deployment (3.10, 3.11 online, 3.21)
-- Part 4: Testing Express servers, user administration
+- Part 5: Testing Express servers, user administration
 - Part 5: Testing React apps
 - Parts 6–13: not started
 
@@ -129,6 +160,9 @@ The backend is in `part3/phonebook-backend` and the frontend (copied from part 2
 | 2026-11-29 | Frontend dev server (`npm run dev`, Vite proxy to 3001) | List loads from the backend, console clean |
 | 2026-11-29 | `mongo.js` with the url pointed at the test database | No args → "give password as argument"; adding prints `added Anna number 040-1234556 to phonebook`; listing prints `phonebook:` and the entries |
 | 2026-11-29 | `npm run lint` in the backend, plus a test snippet with style errors | No problems in the code; the snippet shows quote, semicolon, eqeqeq and trailing-space errors, so the rules are active |
+| 2026-11-29 | Part 4 `npm test` against a temporary in-memory MongoDB, run 3 times | 40/40 pass each time (list helper 16, blog API 15, user API 9) |
+| 2026-11-29 | Part 4 `npm run lint` | No problems |
+| 2026-11-29 | Running bloglist server: create user, log in, add a blog with the token, GET blogs and users | User created without passwordHash, blog saved with its creator, GET blogs shows the user's username and name, GET users shows their blogs |
 
 ## Unresolved issues
 
@@ -136,5 +170,6 @@ The backend is in `part3/phonebook-backend` and the frontend (copied from part 2
 - Submissions: you mark the exercises done yourself in the submission system (studies.cs.helsinki.fi/stats/courses/fullstackopen). A part can't be changed after it's submitted.
 - 2.20 needs a live test: create a free OpenWeatherMap key and start countries with `VITE_SOME_KEY` set (see `part2/README.md`). New keys can take a while to start working.
 - Part 3 deployment needs you to (1) create a free MongoDB Atlas cluster and database user, and (2) sign in to Render with GitHub. The settings are in `part3/README.md`. After deploying, the link goes into both READMEs.
+- Part 4 needs `MONGODB_URI` and a separate `TEST_MONGODB_URI` in `part4/bloglist/.env` to run against Atlas (see `part4/README.md`). Right now the local `.env` points to a temporary in-memory database that only exists while testing.
 - The course's example numbers like `39-44-5323523` are invalid under the 3.20 rules (two dashes), so the database version rejects them. That's expected.
 - Node is v22.15.0. The course recommends v24 or newer, so upgrade before Part 3.
