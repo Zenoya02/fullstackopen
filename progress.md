@@ -7,6 +7,7 @@
 - [x] Part 2: Communicating with server (exercises 2.1–2.20; 2.20 still needs a live test with an API key)
 - [ ] Part 3: Programming a server with NodeJS and Express. Code for 3.1–3.22 is done and tested locally; deployment (3.10, 3.11 online, 3.21) needs MongoDB Atlas and Render accounts
 - [x] Part 4: Testing Express servers, user administration (exercises 4.1–4.23), tested locally; `.env` needs your Atlas URIs to run against Atlas
+- [x] Part 5: Testing React apps (exercises 5.1–5.23), tested locally
 
 ## Exercises
 
@@ -128,10 +129,40 @@ The bloglist backend is in `part4/bloglist`, and only its final version (after 4
 | 4.22* userExtractor only on POST and DELETE | Done | `utils/middleware.js`, `controllers/blogs.js` |
 | 4.23* Tests fixed for tokens, 401 without a token | Done | `tests/blog_api.test.js` |
 
+### Part 5
+
+The frontend in `part5/bloglist-frontend` starts from the course's bloglist-frontend repo (its git history was removed, as the course says). It uses the part 4 backend, which got a `POST /api/testing/reset` route (only when `NODE_ENV=test`) and a `start:test` script for the end-to-end tests. The Playwright tests are a separate npm project in `part5/bloglist-e2e` and run only in Chromium.
+
+| Exercise | Status | Where |
+| --- | --- | --- |
+| 5.1 Login form, show the logged in user and blogs | Done | `App.jsx`, `LoginForm.jsx` |
+| 5.2 Login saved in localStorage, logout | Done | `App.jsx` (`loggedBlogappUser`) |
+| 5.3 Create new blogs | Done | `BlogForm.jsx` |
+| 5.4 Success and error notifications | Done | `Notification.jsx` |
+| 5.5 Form hidden behind "create new blog" (Togglable) | Done | `Togglable.jsx` |
+| 5.6 Form in its own component | Done | `BlogForm.jsx` |
+| 5.7 view/hide blog details | Done | `Blog.jsx` |
+| 5.8 Like button (PUT) | Done | `App.jsx`, `services/blogs.js` |
+| 5.9 Creator name stays after liking | Done (backend PUT returns the populated user) | `part4/bloglist/controllers/blogs.js` |
+| 5.10 Sorted by likes | Done | `App.jsx` |
+| 5.11 Remove button with window.confirm, only for the creator | Done | `Blog.jsx`, `App.jsx` |
+| 5.12 ESLint | Done, no problems | `eslint.config.js` |
+| 5.13 Test: title and author shown, url and likes hidden | Done | `Blog.test.jsx` |
+| 5.14 Test: url and likes shown after "view" | Done | `Blog.test.jsx` |
+| 5.15 Test: like twice calls the handler twice | Done | `Blog.test.jsx` |
+| 5.16 Test: BlogForm calls createBlog with the right data | Done | `BlogForm.test.jsx` |
+| 5.17 E2E: login form shown | Done | `part5/bloglist-e2e/tests/blog_app.spec.js` |
+| 5.18 E2E: login succeeds / fails (red error) | Done | same |
+| 5.19 E2E: logged in user can create a blog | Done | same |
+| 5.20 E2E: blog can be liked | Done | same |
+| 5.21 E2E: creator can delete (dialog accepted) | Done | same |
+| 5.22 E2E: only the creator sees remove | Done | same |
+| 5.23 E2E: blogs ordered by likes | Done | same |
+
 ## Remaining
 
 - Part 3: deployment (3.10, 3.11 online, 3.21)
-- Part 5: Testing Express servers, user administration
+- Part 6: Testing Express servers, user administration
 - Part 5: Testing React apps
 - Parts 6–13: not started
 
@@ -163,6 +194,11 @@ The bloglist backend is in `part4/bloglist`, and only its final version (after 4
 | 2026-11-29 | Part 4 `npm test` against a temporary in-memory MongoDB, run 3 times | 40/40 pass each time (list helper 16, blog API 15, user API 9) |
 | 2026-11-29 | Part 4 `npm run lint` | No problems |
 | 2026-11-29 | Running bloglist server: create user, log in, add a blog with the token, GET blogs and users | User created without passwordHash, blog saved with its creator, GET blogs shows the user's username and name, GET users shows their blogs |
+| 2026-11-29 | Part 5 `npm test` (Vitest) in bloglist-frontend | 4/4 pass |
+| 2026-11-29 | Part 5 `npm run lint` and `npm run build` in bloglist-frontend | No problems, build ok |
+| 2026-11-29 | Part 5 Playwright tests (backend in test mode + frontend dev server + in-memory MongoDB), run 3 times | 8/8 pass each time |
+| 2026-11-29 | Part 5 manual check in the browser: log in, reload, like, logout | Still logged in after reload, creator name stays after like, logout removes `loggedBlogappUser`, console clean |
+| 2026-11-29 | Part 4 `npm test` again after adding the testing router | 40/40 pass |
 
 ## Unresolved issues
 

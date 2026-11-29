@@ -10,6 +10,7 @@ Each part of the course has its own directory:
 - [part3](part3): Programming a server with NodeJS and Express ([phonebook-backend](part3/phonebook-backend), [phonebook-frontend](part3/phonebook-frontend))
   - Online phonebook: **(link added after deployment)**
 - [part4](part4): Testing Express servers, user administration ([bloglist](part4/bloglist))
+- [part5](part5): Testing React apps ([bloglist-frontend](part5/bloglist-frontend), [bloglist-e2e](part5/bloglist-e2e))
 
 To run one of the React apps:
 
