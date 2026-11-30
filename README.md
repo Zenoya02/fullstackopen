@@ -14,6 +14,7 @@ Each part of the course has its own directory:
 - [part6](part6): State management with Zustand, TanStack Query and Context ([unicafe](part6/unicafe), [anecdotes](part6/anecdotes), [query-anecdotes](part6/query-anecdotes)). This folder follows the course's [fs-statemanagement](https://github.com/fullstack-hy2020/fs-statemanagement) template, and each app has a `-tests` folder with the course's Playwright tests.
 - [part7](part7): Custom hooks and an extended bloglist ([routed-anecdotes](part7/routed-anecdotes), [bloglist](part7/bloglist)). This folder follows the course's [fs-extension](https://github.com/fullstack-hy2020/fs-extension) template.
 - [part8](part8): GraphQL library app ([library-backend](part8/library-backend) with Apollo Server, MongoDB and subscriptions; [library-frontend](part8/library-frontend) with Apollo Client). This folder follows the course's [fs-graphql](https://github.com/fullstack-hy2020/fs-graphql) template.
+- [part9](part9): TypeScript ([healthapp](part9/healthapp), [patientor](part9/patientor), [course](part9/course), [flightdiaries](part9/flightdiaries)). This folder follows the course's [fs-typescript](https://github.com/fullstack-hy2020/fs-typescript) template.
 
 To run one of the React apps:
 

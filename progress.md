@@ -11,6 +11,7 @@
 - [x] Part 6: State management with Zustand, TanStack Query and Context (exercises 1–27 of the separate mooc.fi course), tested locally; needs its own submission repository (see Unresolved issues)
 - [x] Part 7: Extension (exercises 1–22 of the separate mooc.fi course), tested locally; needs its own submission repository (see Unresolved issues)
 - [x] Part 8: GraphQL (exercises 1–28 of the separate mooc.fi course, including the optional 25–28), tested locally; needs its own submission repository (see Unresolved issues)
+- [x] Part 9: TypeScript (exercises 1–33 of the separate mooc.fi course), tested locally; needs its own submission repository (see Unresolved issues)
 
 ## Exercises
 
@@ -280,13 +281,58 @@ The backend follows the material's file layout: `index.js`, `db.js`, `server.js`
 | 28 Optional: n+1 in allAuthors/bookCount | Done (one aggregate query counts all books) | `resolvers.js` |
 | 29 Your GitHub repository (link on mooc.fi) | **Needs the submission repo, then you enter the link** | – |
 
+### Part 9
+
+Part 9 is the separate mooc.fi course "Full Stack Open: TypeScript" (courses.mooc.fi/org/uh-cs/courses/full-stack-open-typescript). `part9` is a copy of the course's template repo (fullstack-hy2020/fs-typescript). Exercise 17 adds a `course` folder to it, as the exercise says.
+
+The course runs TypeScript files directly with `node` (type stripping), which works by default from Node 23.6 and in the GitHub workflows (Node 24). My Node is 22.15, so I ran the scripts locally with `NODE_OPTIONS=--experimental-strip-types`; the scripts themselves are as in the material. The new Vite template uses TypeScript 7, which typescript-eslint does not support yet, so the flight diaries frontend uses TypeScript 6. The `course` app keeps Vite's own linter (oxlint).
+
+| Exercise | Status | Where |
+| --- | --- | --- |
+| 0 Warmup (quiz on mooc.fi) | **You answer it on mooc.fi** | – |
+| 1 Body mass index (`npm run calculateBmi`) | Done | `part9/healthapp/bmiCalculator.ts` |
+| 2 Exercise calculator (`npm run calculateExercises`, Result interface) | Done | `exerciseCalculator.ts` |
+| 3 Command line arguments, error handling | Done | both calculators, `utils.ts` |
+| 4 Express, GET /hello, `npm start` / `npm run dev` | Done | `index.ts` |
+| 5 GET /bmi with query parameters | Done | `index.ts` |
+| 6 ESLint | Done, no problems | `eslint.config.mjs` |
+| 7 POST /exercises | Done ("parameters missing" / "malformatted parameters") | `index.ts` |
+| 8 Checkup (healthapp tests, workflow enabled) | Done; 11/11 locally | `.github/workflows/healthapp-e2e-tests.yml` |
+| 9 Patientor backend, step 1 (project, GET /api/ping) | Done | `part9/patientor/backend` |
+| 10 Step 2 (frontend pings the backend) | Done (cors) | `src/index.ts` |
+| 11 Step 3 (Diagnosis type, /api/diagnoses) | Done | `data/diagnoses.ts`, `routes/diagnoses.ts` |
+| 12 Step 4 (GET /api/patients without ssn, utility type) | Done | `services/patientService.ts`, `types.ts` |
+| 13 Step 5 (POST /api/patients, uuid) | Done | `routes/patients.ts` |
+| 14 Step 6 (parsing, gender as a const object type) | Done; the final version validates with Zod (exercise 15) | `types.ts`, `utils.ts` |
+| 15 Step 7 (Zod validation) | Done | `utils.ts`, `middleware.ts` |
+| 16 Checkup (API tests, workflow enabled) | Done; 8/8 locally | `.github/workflows/patientor-api-tests.yml` |
+| 17 Course, step 1 (Header, Content, Total with typed props) | Done | `part9/course` |
+| 18 Course, step 2 (union of course parts, Part with an exhaustive switch, "special" part) | Done | `src/types.ts`, `components/Part.tsx` |
+| 19 Flight diaries, step 1 (list the diaries) | Done (Vite proxy to the backend) | `part9/flightdiaries/frontend` |
+| 20 Step 2 (add entries) | Done | `components/DiaryForm.tsx` |
+| 21 Step 3 (show the backend's error) | Done | `utils.ts`, `App.tsx` |
+| 22 Step 4 (date input and radio buttons) | Done, no ESLint errors or disabled rules | `components/DiaryForm.tsx` |
+| 23 Patientor, step 1 (GET /api/patients/:id with entries) | Done | backend `routes/patients.ts` |
+| 24 Step 2 (patient page in the frontend) | Done (gender icons) | frontend `components/PatientPage` |
+| 25 Step 3 (entry types in the backend) | Done (full data from `patients-full.ts`) | backend `types.ts` |
+| 26 Step 4 (list entries with date, description, codes) | Done | `PatientPage/EntryDetails.tsx` |
+| 27 Step 5 (diagnosis names from /api/diagnoses) | Done | `App.tsx`, `services/diagnoses.ts` |
+| 28 Step 6 (entry details by type, exhaustive switch) | Done (icons, health rating) | `EntryDetails.tsx` |
+| 29 Step 7 (POST /api/patients/:id/entries for all types) | Done (Zod discriminated union) | backend `utils.ts`, `routes/patients.ts` |
+| 30 Step 8 (form for one entry type, error from the backend) | Done | `PatientPage/AddEntryForm.tsx` |
+| 31 Step 9 (form for all entry types) | Done | same |
+| 32 Step 10 (date inputs, rating select, multiple select for codes) | Done | same |
+| 33 Final check (e2e tests, workflow enabled) | Done; 6/6 locally | `.github/workflows/patientor-e2e-tests.yml` |
+| 34 Your GitHub repository (link on mooc.fi) | **Needs the submission repo, then you enter the link** | – |
+
 ## Remaining
 
 - Part 3: deployment (3.10, 3.11 online, 3.21)
 - Part 6: separate submission repository, then exercises 0 and 28 on mooc.fi
 - Part 7: separate submission repository, then the warm-up and repository exercises on mooc.fi
 - Part 8: separate submission repository, then exercises 0 and 29 on mooc.fi
-- Parts 9–13: not started
+- Part 9: separate submission repository, then exercises 0 and 34 on mooc.fi
+- Parts 10–13: not started
 
 ## Tests and checks
 
@@ -324,6 +370,15 @@ The backend follows the material's file layout: `index.js`, `db.js`, `server.js`
 | 2026-11-29 | Part 5e (5.24–5.31) `npm test`, `npm run lint`, `npm run build` | 5/5 pass, lint clean, build ok |
 | 2026-11-29 | Part 5e Playwright tests, 6 runs | 5/5 on runs 2–6; run 1 had one timeout while Vite was still pre-bundling MaterialUI on its first page load |
 | 2026-11-29 | Part 5e in the browser: blog table, open a blog, reload on `/blogs/:id` | Styled nav bar and table, single blog card with like and delete for its creator, the view still shows after a reload |
+| 2026-11-30 | Part 9 healthapp: `tsc`, `npm run lint`, calculators from the command line | No errors; `calculateBmi 180 74` → Normal range, `180 91` → Overweight, `calculateExercises 2 1 0 2 4.5 0 3 1 0 4` and `2 3 0 2 4.5 0 3 1` give the course's example objects; bad and missing arguments print an error |
+| 2026-11-30 | Part 9 `healthapp-tests` (app running on port 3000) | 11/11 pass; `/bmi?height=180&weight=72` and the /exercises example give exactly the course's responses |
+| 2026-11-30 | Part 9 patientor backend `tsc`, `npm run lint`, curl: ping, list without ssn, one patient, 404, entries of all three types, missing discharge, bad date and rating, unknown type | No errors; valid entries saved, invalid ones get 400 with the Zod issues |
+| 2026-11-30 | Part 9 `patientor-api-tests` | 8/8 pass |
+| 2026-11-30 | Part 9 patientor frontend `npm run build` (tsc + vite) and `npm run lint` | Both pass |
+| 2026-11-30 | Part 9 `patientor-tests` (built frontend served with `vite preview` on 5173, backend on 3001, as in the workflow) | 6/6 pass |
+| 2026-11-30 | Part 9 patientor in the browser: patient page, empty entry form, Hospital entry | Entries with diagnosis names; the backend's validation errors are shown in the form; the Hospital entry appears with its discharge |
+| 2026-11-30 | Part 9 course app: build, oxlint, browser | All part kinds render, "Number of exercises 69", console clean |
+| 2026-11-30 | Part 9 flight diaries frontend: build, lint, browser with the backend | List loads through the proxy; adding without a date shows "Error: incorrect date: Invalid ISO date"; a valid entry is added and the form clears |
 | 2026-11-30 | Part 8 `tests-chapter4` (backend tests with an in-memory MongoDB) | 23/23 pass |
 | 2026-11-30 | Part 8 `tests-chapter5` (Playwright, the test backend + frontend), 2 runs | 16/16 pass each time (one earlier run was interrupted before it finished) |
 | 2026-11-30 | Part 8 frontend `npm run lint` and `npm run build` | Lint clean, build ok |
@@ -357,3 +412,4 @@ The backend follows the material's file layout: `index.js`, `db.js`, `server.js`
 - Part 6 is graded from its own GitHub repository, whose root must be exactly the contents of `part6` (only `.github`, `.gitignore` and the six app/test folders). The workflows only run there, not in this repo. Creating that repo needs your OK. After that, `git subtree push --prefix part6 <repo-url> main` copies the contents of `part6` to the new repo's root, and all five workflows have to pass there. Then you answer exercise 0 (the warm-up quiz) and exercise 28 (the repo link) on mooc.fi, and lock each chapter there.
 - Part 7 works the same way as part 6: its own GitHub repository with the contents of `part7` at the root (`.github`, `.gitignore`, `routed-anecdotes`, `routed-anecdotes-tests`, `bloglist`, `bloglist-tests`), all workflows passing there, then the warm-up and repository exercises on mooc.fi. The bloglist workflow starts its own MongoDB, so it needs no Atlas account.
 - Part 8 works the same way: its own GitHub repository with the contents of `part8` at the root, both workflows passing there (they use in-memory MongoDB, so no Atlas account is needed), then exercises 0 and 29 on mooc.fi. To run the library app yourself, `library-backend/.env` needs `MONGODB_URI` and `JWT_SECRET` (the local one points to the temporary test database).
+- Part 9 works the same way: its own GitHub repository with the contents of `part9` at the root, all three workflows passing there, then exercises 0 and 34 on mooc.fi. No accounts are needed; all data is in memory.
