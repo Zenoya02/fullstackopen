@@ -10,6 +10,7 @@
 - [x] Part 5: Testing React apps (exercises 5.1–5.31), tested locally
 - [x] Part 6: State management with Zustand, TanStack Query and Context (exercises 1–27 of the separate mooc.fi course), tested locally; needs its own submission repository (see Unresolved issues)
 - [x] Part 7: Extension (exercises 1–22 of the separate mooc.fi course), tested locally; needs its own submission repository (see Unresolved issues)
+- [x] Part 8: GraphQL (exercises 1–28 of the separate mooc.fi course, including the optional 25–28), tested locally; needs its own submission repository (see Unresolved issues)
 
 ## Exercises
 
@@ -240,12 +241,52 @@ The bloglist exercises say they assume part 5 exercises 5.24–5.28. Those were 
 | 22 Bloglist checkup (workflow on `main`) | Done; 17/17 locally | `.github/workflows/bloglist.yaml` |
 | Your GitHub repository (link on mooc.fi) | **Needs the submission repo, then you enter the link** | – |
 
+### Part 8
+
+Part 8 is the separate mooc.fi course "Full Stack Open: GraphQL" (courses.mooc.fi/org/uh-cs/courses/full-stack-open-graphql). `part8` is a copy of the course's template repo (fullstack-hy2020/fs-graphql), whose root must stay `.github`, `library-backend`, `library-frontend`, `tests-chapter4` and `tests-chapter5`. Only the final version of the backend (database, users, subscriptions) is in the repo, so the in-memory data of exercises 1–7 is gone, but the same queries still work; I checked them with the course's original 7 books.
+
+The backend follows the material's file layout: `index.js`, `db.js`, `server.js` (express + Apollo + websocket), `schema.js`, `resolvers.js` and `models/`. Every user has the hardcoded password `secret`, as in the material. When a book is added, the frontend shows the subscription notice with `window.alert`, which the exercise suggests. A notification inside the page would also contain the book's title and author, and the course's end-to-end tests look those texts up on the page, so they would find two matches and fail.
+
+| Exercise | Status | Where |
+| --- | --- | --- |
+| 0 Warmup (quiz on mooc.fi) | **You answer it on mooc.fi** | – |
+| 1 bookCount and authorCount | Done | `library-backend/resolvers.js` |
+| 2 allBooks | Done | same |
+| 3 allAuthors with bookCount | Done | same |
+| 4 allBooks with author | Done | same |
+| 5 allBooks with genre (and both parameters) | Done | same |
+| 6 addBook (creates a missing author) | Done | same |
+| 7 editAuthor (null for an unknown author) | Done | same |
+| 8 Authors view | Done | `library-frontend/src/components/Authors.jsx` |
+| 9 Books view (without genres) | Done | `Books.jsx`, `BookTable.jsx` |
+| 10 Adding a book (labels title, author, published, genre; views stay up to date) | Done | `NewBook.jsx`, `utils/apolloCache.js` |
+| 11 Authors birth year | Done | `BirthYearForm.jsx` |
+| 12 Birth year with a select of existing authors | Done | same |
+| 13 Database, part 1 (split into files, MongoDB) | Done | `index.js`, `db.js`, `server.js`, `schema.js`, `resolvers.js`, `models/` |
+| 14 Database, part 2 (all queries and mutations with the database) | Done, including the author parameter and bookCount | `resolvers.js` |
+| 15 Database, part 3 (validation errors as GraphQLError) | Done | `resolvers.js` |
+| 16 Users and login (me, createUser, login; addBook and editAuthor need a token) | Done | `models/user.js`, `server.js` context, `resolvers.js` |
+| 17 Checkup (`_resetDatabase`, workflow enabled) | Done; 23/23 locally | `.github/workflows/test-chapter4.yml` |
+| 18 Listing books after the backend changes | Done | `queries.js` |
+| 19 Log in (login view, token header, buttons only when logged in) | Done | `LoginForm.jsx`, `App.jsx`, `main.jsx` |
+| 20 Books by genre, part 1 | Done | `Books.jsx` |
+| 21 Books by genre, part 2 (recommendations by favorite genre) | Done | `Recommend.jsx` |
+| 22 Books by genre with GraphQL | Done (the genre filter is a query parameter) | `Books.jsx`, `queries.js` |
+| 23 Up-to-date cache and recommendations | Done (a new book is added to the cached list of all books and of each of its genres) | `utils/apolloCache.js` |
+| 24 Checkup (Playwright tests, workflow enabled) | Done; 16/16 locally | `.github/workflows/test-chapter5.yml` |
+| 25 Optional: subscription bookAdded (server) | Done | `server.js`, `resolvers.js`, `schema.js` |
+| 26 Optional: subscription in the client, notify the user | Done (window.alert) | `App.jsx`, `main.jsx` |
+| 27 Optional: keep the books view updated from the subscription | Done (no duplicates) | `App.jsx`, `utils/apolloCache.js` |
+| 28 Optional: n+1 in allAuthors/bookCount | Done (one aggregate query counts all books) | `resolvers.js` |
+| 29 Your GitHub repository (link on mooc.fi) | **Needs the submission repo, then you enter the link** | – |
+
 ## Remaining
 
 - Part 3: deployment (3.10, 3.11 online, 3.21)
 - Part 6: separate submission repository, then exercises 0 and 28 on mooc.fi
 - Part 7: separate submission repository, then the warm-up and repository exercises on mooc.fi
-- Parts 8–13: not started
+- Part 8: separate submission repository, then exercises 0 and 29 on mooc.fi
+- Parts 9–13: not started
 
 ## Tests and checks
 
@@ -283,6 +324,12 @@ The bloglist exercises say they assume part 5 exercises 5.24–5.28. Those were 
 | 2026-11-29 | Part 5e (5.24–5.31) `npm test`, `npm run lint`, `npm run build` | 5/5 pass, lint clean, build ok |
 | 2026-11-29 | Part 5e Playwright tests, 6 runs | 5/5 on runs 2–6; run 1 had one timeout while Vite was still pre-bundling MaterialUI on its first page load |
 | 2026-11-29 | Part 5e in the browser: blog table, open a blog, reload on `/blogs/:id` | Styled nav bar and table, single blog card with like and delete for its creator, the view still shows after a reload |
+| 2026-11-30 | Part 8 `tests-chapter4` (backend tests with an in-memory MongoDB) | 23/23 pass |
+| 2026-11-30 | Part 8 `tests-chapter5` (Playwright, the test backend + frontend), 2 runs | 16/16 pass each time (one earlier run was interrupted before it finished) |
+| 2026-11-30 | Part 8 frontend `npm run lint` and `npm run build` | Lint clean, build ok |
+| 2026-11-30 | Part 8 backend with the course's 7 books, through Apollo's `executeOperation` | bookCount 7, authorCount 5; `allBooks(author: "Robert Martin")` → Clean Code, Agile software development; genre refactoring → 4 books; both parameters → Clean Code; new author Reijo Mäki with born null and bookCount 1; editAuthor sets 1958 and returns null for an unknown name; a too-short author name gives a validation error |
+| 2026-11-30 | Part 8 n+1 check: database queries made by `allAuthors { name bookCount }` | 2 queries in total (authors + one aggregate), the counts are right |
+| 2026-11-30 | Part 8 subscription in the browser: books view open, a book added from outside the page | Alert "a new book was added: Demons by Fyodor Dostoevsky", the book appears in the table without a reload, and the new genre gets a button |
 | 2026-11-29 | Part 7 `routed-anecdotes-tests` (Playwright + source checks), `npm run lint` | 20/20 pass on 2 runs, lint clean |
 | 2026-11-29 | Part 7 bloglist server `npm test` (with the new comment tests), `npm run lint` | 43/43 pass, lint clean |
 | 2026-11-29 | Part 7 bloglist client `npm test`, `npm run lint`, `npm run build`, `npm run format:check` | 5/5 pass, lint clean, build ok, Prettier clean |
@@ -309,3 +356,4 @@ The bloglist exercises say they assume part 5 exercises 5.24–5.28. Those were 
 - Node is v22.15.0. The course recommends v24 or newer, so upgrade before Part 3. (The Part 6 GitHub workflows use Node 24.)
 - Part 6 is graded from its own GitHub repository, whose root must be exactly the contents of `part6` (only `.github`, `.gitignore` and the six app/test folders). The workflows only run there, not in this repo. Creating that repo needs your OK. After that, `git subtree push --prefix part6 <repo-url> main` copies the contents of `part6` to the new repo's root, and all five workflows have to pass there. Then you answer exercise 0 (the warm-up quiz) and exercise 28 (the repo link) on mooc.fi, and lock each chapter there.
 - Part 7 works the same way as part 6: its own GitHub repository with the contents of `part7` at the root (`.github`, `.gitignore`, `routed-anecdotes`, `routed-anecdotes-tests`, `bloglist`, `bloglist-tests`), all workflows passing there, then the warm-up and repository exercises on mooc.fi. The bloglist workflow starts its own MongoDB, so it needs no Atlas account.
+- Part 8 works the same way: its own GitHub repository with the contents of `part8` at the root, both workflows passing there (they use in-memory MongoDB, so no Atlas account is needed), then exercises 0 and 29 on mooc.fi. To run the library app yourself, `library-backend/.env` needs `MONGODB_URI` and `JWT_SECRET` (the local one points to the temporary test database).
