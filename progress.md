@@ -332,7 +332,8 @@ The course runs TypeScript files directly with `node` (type stripping), which wo
 - Part 7: separate submission repository, then the warm-up and repository exercises on mooc.fi
 - Part 8: separate submission repository, then exercises 0 and 29 on mooc.fi
 - Part 9: separate submission repository, then exercises 0 and 34 on mooc.fi
-- Parts 10–13: not started
+- Part 10 (in progress): `part10/rate-repository-app` has exercises 1–26 done, plus the optional 27 (reviews infinite scrolling, not fully confirmed in the browser). Jest 3/3, lint clean, and checked on Expo web against the course's `rate-repository-api`: list, search, ordering, infinite scrolling, sign in/out, sign up, single repository, create, view and delete reviews. Still to do: 28 (publish with EAS Update and put the QR code in a README; needs your Expo account and a publicly reachable API), 29 (repo link on mooc.fi), and a Part 10 table in this file. The API is in `part10/rate-repository-api`, which git ignores (cloned from fullstack-hy2020/rate-repository-api; its `.npmrc` turns off install scripts, so run `npm rebuild sqlite3 --ignore-scripts=false` once after `npm install`).
+- Parts 11–13: not started
 
 ## Tests and checks
 
